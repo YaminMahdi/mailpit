@@ -26,7 +26,7 @@ Capture email over SMTP or HTTP and optionally [capture test SMS](docs/sms.md) i
 
 Mailpit was originally **inspired** by MailHog which is [no longer maintained](https://github.com/mailhog/MailHog/issues/442#issuecomment-1493415258) and hasn't seen active development or security updates for a few years now.
 
-![Mailpit inbox with All, Email and SMS tabs, unread counts, and buttons to copy a code or URL](docs/inbox.png)
+![Mailpit inbox in dark and light mode with All, Email and SMS tabs, unread counts, and copy buttons](docs/inbox.png)
 
 
 ## Features

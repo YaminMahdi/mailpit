@@ -2,7 +2,7 @@
 
 Use the same mailbox for a sign-in email, an SMS code and a verification link. Mailpit accepts test SMS over HTTP without a carrier account. The SMS endpoint is optional. Email-only installations still get the copy buttons.
 
-![Six sample messages split between Email and SMS with copy buttons beside the message subjects](inbox.png)
+![Dark and light views of the same inbox with six sample messages and buttons to copy codes and URLs](inbox.png)
 
 ## Start a local instance
 
