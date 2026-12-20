@@ -14,6 +14,67 @@
     "version": "v1"
   },
   "paths": {
+    "/api/messages": {
+      "post": {
+        "tags": [
+          "message"
+        ],
+        "summary": "Capture an SMS",
+        "description": "Requires --enable-sms. Accepts an SMSpit-style JSON request up to 64 KiB using the send API credentials. Stores a tagged plain text message without sending it to a carrier.",
+        "operationId": "CaptureSMS",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SMSRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "SMS capture receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SMSResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JSONError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "JSON error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JSONError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "JSON error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JSONError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/chaos": {
       "get": {
         "tags": [
@@ -2158,6 +2219,10 @@
             },
             "type": "array"
           },
+          "SMS": {
+            "description": "Whether this message was captured by the SMS endpoint",
+            "type": "boolean"
+          },
           "Size": {
             "description": "Message size in bytes (total)",
             "examples": [
@@ -2465,6 +2530,75 @@
             "format": "uint64",
             "minimum": 0,
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "SMSRequest": {
+        "description": "SMSRequest is the SMSpit message submission format.",
+        "properties": {
+          "from": {
+            "description": "Sender name or phone number",
+            "examples": [
+              "MyApp"
+            ],
+            "type": "string"
+          },
+          "message": {
+            "description": "SMS text",
+            "examples": [
+              "Your verification code is 001234"
+            ],
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": {},
+            "description": "Optional application metadata",
+            "type": "object"
+          },
+          "project": {
+            "description": "Project name shown in the subject",
+            "examples": [
+              "default"
+            ],
+            "type": "string"
+          },
+          "to": {
+            "description": "Destination phone number",
+            "examples": [
+              "+15550100"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ],
+        "type": "object"
+      },
+      "SMSResponse": {
+        "description": "smsResponse acknowledges a captured SMS.",
+        "properties": {
+          "created_at": {
+            "description": "Time of capture",
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "description": "Mailpit message ID",
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/SMSRequest",
+            "description": "Submitted SMS"
+          },
+          "status": {
+            "description": "Capture status",
+            "examples": [
+              "received"
+            ],
+            "type": "string"
           }
         },
         "type": "object"

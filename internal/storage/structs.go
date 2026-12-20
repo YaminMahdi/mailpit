@@ -150,6 +150,8 @@ type MessageSummary struct {
 	// Message snippet includes up to 250 characters
 	// example: "This is a message snippet that includes up to 250 characters."
 	Snippet string
+	// Whether this message was captured by the SMS endpoint
+	SMS bool `json:"SMS,omitempty"`
 	// One-time code detected in the subject or body, if unambiguous
 	// example: "012345"
 	OTP string `json:"OTP,omitempty"`
@@ -168,6 +170,7 @@ type MailboxStats struct {
 // column, so any code that writes Metadata must also write MetaSearchText (see
 // createMetaSearchText), otherwise searches will match stale values.
 type Metadata struct {
+	SMS      bool            `json:"SMS,omitempty"`
 	OTP      string          `json:"OTP,omitempty"`
 	From     *mail.Address   `json:"From,omitempty"`
 	To       []*mail.Address `json:"To,omitempty"`

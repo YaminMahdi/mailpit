@@ -37,3 +37,23 @@ test("the UI works end to end under a webroot", async ({ page, request }) => {
 
 	expect(failed).toEqual([]);
 });
+
+test("live SMS capture and OTP copy under a webroot", async ({ page, request, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.goto("./");
+	await expect(page.getByText("No messages in your mailbox")).toBeVisible();
+	const res = await request.post("api/messages", {
+		data: { to: "+15550100", from: "MyApp", message: "Verification code: 004321" },
+	});
+	expect(res.status()).toBe(201);
+	const sms = row(page, "SMS · default");
+	await expect(sms).toContainText("MyApp");
+	await expect(sms).toContainText("To: +15550100");
+	await sms.getByRole("button", { name: "Copy one-time code 004321" }).click();
+	await expect(sms.getByRole("button", { name: "Copied 004321" })).toBeVisible();
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("004321");
+	await sms.getByRole("link", { name: "SMS", exact: true }).click();
+	await expect(page).toHaveURL(/search\?q=tag%3ASMS/);
+	await expect(sms.getByRole("button", { name: "Copy one-time code 004321" })).toBeVisible();
+	expect((await (await request.get("api/v1/messages")).json()).unread).toBe(1);
+});

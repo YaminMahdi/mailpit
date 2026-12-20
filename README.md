@@ -53,6 +53,33 @@ easily handling tens of thousands of emails, with automatic email pruning by vol
 - Optional [webhook](https://mailpit.axllent.org/docs/integration/webhook/) for received messages
 
 
+## SMS capture and one-time codes
+
+Start Mailpit with `--enable-sms` or `MP_ENABLE_SMS=true` to accept [SMSpit](https://github.com/valentinesamuel/smsPit)-style submissions on the HTTP port.
+For example, with the default address, submit a test message like this.
+
+```sh
+curl -X POST http://localhost:8025/api/messages \
+  -H 'Content-Type: application/json' \
+  -d '{"to":"+15550100","from":"MyApp","message":"Your OTP is 001234","project":"demo"}'
+```
+
+The endpoint uses Mailpit's send API authentication. It accepts up to 64 KiB of JSON and requires `to` and `message`.
+A successful request returns HTTP 201 with the message ID, status, timestamp and submitted fields.
+Only submission is supported. Use Mailpit's existing API to list, search and delete messages.
+
+Click the **SMS** tag to filter the inbox. SMS messages share the mailbox, retention limits and access permissions with email.
+Each is stored as plain text with the sender and recipient as display names at reserved `.invalid` addresses.
+The optional project name appears in the subject and optional metadata is attached as JSON.
+Capture skips SMTP forwarding and email webhooks. No carrier credentials are needed.
+
+Click the clipboard button beside a code to copy it without opening the message or marking it read.
+Mailpit looks for a single 4–8 digit code in the subject and first 32 KiB of visible body text, including HTML email.
+It recognizes common English and Arabic verification phrases and messages containing just the code.
+If the browser blocks clipboard access, a dialog lets you copy manually.
+For previously stored mail, stop Mailpit and run `mailpit reindex <database>` to populate codes.
+
+
 ## Installation
 
 The Mailpit web UI listens by default on `http://0.0.0.0:8025` and the SMTP port on `0.0.0.0:1025`.

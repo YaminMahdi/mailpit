@@ -48,7 +48,7 @@ export default {
 
 		getPrimaryEmailTo(message) {
 			if (message.To && message.To.length > 0) {
-				return message.To[0].Address;
+				return message.SMS ? message.To[0].Name : message.To[0].Address;
 			}
 
 			return "[ Undisclosed recipients ]";

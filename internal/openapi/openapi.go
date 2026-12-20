@@ -237,7 +237,7 @@ func (g *generator) addRoute(r *openapi31.Reflector, rt apiv1.Route) error {
 	}
 
 	for _, ct := range rt.ContentTypes {
-		oc.AddRespStructure(resp, openapi.WithHTTPStatus(http.StatusOK), openapi.WithContentType(ct))
+		oc.AddRespStructure(resp, openapi.WithHTTPStatus(rt.StatusCode()), openapi.WithContentType(ct))
 	}
 
 	var errBody any = apiv1.TextBody("")
@@ -303,12 +303,12 @@ func (g *generator) addRoute(r *openapi31.Reflector, rt apiv1.Route) error {
 		errDescription = jsonErrorDescription
 	}
 
-	if err := setResponse(http.StatusOK, rt.ResponseDescription); err != nil {
+	if err := setResponse(rt.StatusCode(), rt.ResponseDescription); err != nil {
 		return err
 	}
 
 	if rt.ResponseExample != nil {
-		ok := op.Responses.MapOfResponseOrReferenceValues[strconv.Itoa(http.StatusOK)].Response
+		ok := op.Responses.MapOfResponseOrReferenceValues[strconv.Itoa(rt.StatusCode())].Response
 
 		for _, ct := range rt.ContentTypes {
 			media, found := ok.Content[ct]

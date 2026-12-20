@@ -255,6 +255,10 @@ func apiRoutes() *http.ServeMux {
 	// return blank 200 response for OPTIONS requests for CORS
 	r.Handle("OPTIONS "+config.Webroot+"api/v1/", middleWareFunc(apiv1.GetOptions))
 
+	if config.EnableSMS {
+		r.Handle("OPTIONS "+config.Webroot+"api/messages", middleWareFunc(apiv1.GetOptions))
+	}
+
 	return r
 }
 

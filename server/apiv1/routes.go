@@ -43,7 +43,9 @@ type Route struct {
 	Params any
 	// Body is the type of the JSON request body (ideally the type the handler decodes into), or nil.
 	Body any
-	// Response is the type of a successful (200) response body.
+	// SuccessStatus overrides the default HTTP 200 response status.
+	SuccessStatus int
+	// Response is the type of a successful response body.
 	Response any
 	// ResponseDescription is the description of the successful response. (The descriptions of the error responses
 	// are the same for every route, and are set by the generator.)
@@ -60,6 +62,14 @@ type Route struct {
 	JSONErrors bool
 	// ExtraErrors are additional documented error status codes (in addition to 400, and 404 if NotFound).
 	ExtraErrors []int
+}
+
+// StatusCode is the documented success status for the operation.
+func (r Route) StatusCode() int {
+	if r.SuccessStatus != 0 {
+		return r.SuccessStatus
+	}
+	return http.StatusOK
 }
 
 // TextBody is the Response type of plain text (or HTML) responses.
@@ -260,6 +270,24 @@ var Routes = []Route{
 		ContentTypes:        []string{textType},
 		ResponseDescription: "Plain text \"ok\" response",
 		ResponseExample:     TextBody("ok"),
+	},
+	{
+		Method:              http.MethodPost,
+		Path:                "/api/messages",
+		Handler:             CaptureSMS,
+		Enabled:             func() bool { return config.EnableSMS },
+		SendAPI:             true,
+		ID:                  "CaptureSMS",
+		Tag:                 "message",
+		Summary:             "Capture an SMS",
+		Description:         "Requires --enable-sms. Accepts an SMSpit-style JSON request up to 64 KiB using the send API credentials. Stores a tagged plain text message without sending it to a carrier.",
+		Body:                SMSRequest{},
+		SuccessStatus:       http.StatusCreated,
+		Response:            smsResponse{},
+		ResponseDescription: "SMS capture receipt",
+		ContentTypes:        []string{jsonType},
+		JSONErrors:          true,
+		ExtraErrors:         []int{http.StatusRequestEntityTooLarge, http.StatusInternalServerError},
 	},
 	{
 		Method:  http.MethodPost,
