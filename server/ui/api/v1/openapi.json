@@ -958,7 +958,7 @@
           {
             "name": "query",
             "in": "query",
-            "description": "Search query",
+            "description": "Search query. Use channel:sms or channel:email to restrict the results to one channel.",
             "required": true,
             "schema": {
               "type": "string"
@@ -1025,7 +1025,7 @@
           {
             "name": "query",
             "in": "query",
-            "description": "Search query",
+            "description": "Search query. Use channel:sms or channel:email to restrict the results to one channel.",
             "required": true,
             "schema": {
               "type": "string"
@@ -2274,6 +2274,10 @@
             },
             "type": "array"
           },
+          "URL": {
+            "description": "First HTTP or HTTPS link found in the message body",
+            "type": "string"
+          },
           "Username": {
             "description": "Username used for authentication (if provided) with the SMTP or Send API",
             "examples": [
@@ -2308,6 +2312,12 @@
             "examples": [
               2
             ],
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sms_unread": {
+            "description": "Unread SMS in the entire mailbox when SMS capture is enabled",
             "format": "uint64",
             "minimum": 0,
             "type": "integer"

@@ -75,7 +75,7 @@ func normalizeAddress(a *mail.Address) {
 }
 
 // indexContent strips HTML once for search, the snippet and one-time codes.
-func indexContent(env *enmime.Envelope) (string, string, string) {
+func indexContent(env *enmime.Envelope) (search, preview, otp, link string) {
 	subject := env.GetHeader("Subject")
 	if strings.TrimSpace(env.HTML) != "" {
 		if plain, withLinks, err := html2text.StripTrimmedAndFull(env.HTML); err == nil {
@@ -86,12 +86,16 @@ func indexContent(env *enmime.Envelope) (string, string, string) {
 				snippet = tools.CreateSnippet(env.Text, "")
 			}
 
-			return createSearchText(env, withLinks), snippet, detectOTP(subject, plain)
+			links := withLinks
+			if strings.TrimSpace(links) == "" {
+				links = env.Text
+			}
+			return createSearchText(env, withLinks), snippet, detectOTP(subject, plain), firstURL(links)
 		}
 	}
 
 	text := envelopeText(env)
-	return createSearchText(env, ""), tools.CreateSnippet(text, env.HTML), detectOTP(subject, text)
+	return createSearchText(env, ""), tools.CreateSnippet(text, env.HTML), detectOTP(subject, text), firstURL(text)
 }
 
 // envelopeText returns the plain text body of a message. Messages parsed with

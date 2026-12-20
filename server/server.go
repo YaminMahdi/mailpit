@@ -549,7 +549,7 @@ func index(w http.ResponseWriter, r *http.Request) {
 </head>
 
 <body class="h-100">
-	<div class="container-fluid h-100 d-flex flex-column" id="app" data-webroot="{{ .Webroot }}" data-version="{{ .Version }}">
+	<div class="container-fluid h-100 d-flex flex-column" id="app" data-webroot="{{ .Webroot }}" data-version="{{ .Version }}" data-sms="{{ .SMS }}">
 		<noscript class="alert alert-warning position-absolute top-50 start-50 translate-middle">
 			You need a browser with JavaScript enabled to use Mailpit
 		</noscript>
@@ -566,10 +566,12 @@ func index(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := struct {
+		SMS     bool
 		Webroot string
 		Version string
 		Nonce   string
 	}{
+		SMS:     config.EnableSMS,
 		Webroot: config.Webroot,
 		Version: config.Version,
 		Nonce:   r.Header.Get("mp-nonce"),

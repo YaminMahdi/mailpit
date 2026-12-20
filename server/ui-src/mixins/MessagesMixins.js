@@ -50,7 +50,15 @@ export default {
 				params.start = pagination.start;
 			}
 
+			// A slow request from a previous tab must not replace the active list.
+			const request = Symbol();
+			mailbox.listRequest = request;
 			const updateMessages = (response) => {
+				if (mailbox.listRequest !== request) {
+					if (typeof onComplete === "function") onComplete();
+					return;
+				}
+				mailbox.smsUnread = response.data.sms_unread || 0;
 				mailbox.total = response.data.total; // all messages
 				mailbox.unread = response.data.unread; // all unread messages
 				mailbox.tags = response.data.tags; // all tags

@@ -2,7 +2,7 @@
 import AboutMailpit from "../components/AppAbout.vue";
 import AjaxLoader from "../components/AjaxLoader.vue";
 import CommonMixins from "../mixins/CommonMixins";
-import CopyOTP from "../components/CopyOTP.vue";
+import MessageActions from "../components/MessageActions.vue";
 import Message from "../components/message/MessageItem.vue";
 import Release from "../components/message/MessageRelease.vue";
 import Screenshot from "../components/message/MessageScreenshot.vue";
@@ -13,7 +13,7 @@ import dayjs from "dayjs";
 export default {
 	components: {
 		AboutMailpit,
-		CopyOTP,
+		MessageActions,
 		AjaxLoader,
 		Message,
 		Screenshot,
@@ -439,7 +439,9 @@ export default {
 
 			if (mailbox.searching) {
 				const p = {
-					q: mailbox.searching,
+					q: ["sms", "email"].includes(this.$route.query.channel)
+						? mailbox.searching.replace(/^channel:(sms|email)(?: |$)/, "")
+						: mailbox.searching,
 				};
 				if (pagination.start > 0) {
 					p.start = pagination.start.toString();
@@ -693,7 +695,7 @@ export default {
 								</div>
 							</div>
 							<div class="col-12 overflow-x-hidden mt-1">
-								<CopyOTP v-if="summary.OTP" :code="summary.OTP" />
+								<MessageActions :message="summary" />
 								<div class="text-truncates small">
 									<b>{{ summary.Subject !== "" ? summary.Subject : "[ no subject ]" }}</b>
 								</div>

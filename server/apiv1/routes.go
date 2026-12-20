@@ -120,7 +120,7 @@ type readStatusParams struct {
 }
 
 type searchParams struct {
-	// Search query
+	// Search query. Use channel:sms or channel:email to restrict the results to one channel.
 	Query string `query:"query" required:"true" json:"-"`
 	// Pagination offset
 	Start string `query:"start" default:"0" json:"-"`
@@ -131,7 +131,7 @@ type searchParams struct {
 }
 
 type deleteSearchParams struct {
-	// Search query
+	// Search query. Use channel:sms or channel:email to restrict the results to one channel.
 	Query string `query:"query" required:"true" json:"-"`
 	// [Timezone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) used only for `before:` & `after:` searches (eg: "Pacific/Auckland").
 	TZ string `query:"tz" json:"-"`

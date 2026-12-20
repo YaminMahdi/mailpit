@@ -81,7 +81,8 @@ func store(body *[]byte, username *string, sms bool) (string, error) {
 	}
 
 	// generate the search text & snippet
-	searchText, snippet, otp := indexContent(env)
+	searchText, snippet, otp, link := indexContent(env)
+	obj.URL = link
 	obj.OTP = otp
 
 	// generate unique ID
@@ -217,6 +218,7 @@ func store(body *[]byte, username *string, sms bool) (string, error) {
 		Tags:        setTags,
 		Snippet:     snippet,
 		OTP:         otp,
+		URL:         link,
 		SMS:         sms,
 	}
 	if c.From == nil {
@@ -240,6 +242,7 @@ func store(body *[]byte, username *string, sms bool) (string, error) {
 	if !sms && config.WebhookURL != "" {
 		hook := *c
 		hook.OTP = ""
+		hook.URL = ""
 		webhook.Send(&hook)
 	}
 
@@ -301,6 +304,7 @@ func List(start int, beforeTS int64, limit int) ([]MessageSummary, error) {
 		em.ReplyTo = meta.ReplyTo
 		em.Username = meta.Username
 		em.OTP = meta.OTP
+		em.URL = meta.URL
 		em.SMS = meta.SMS
 
 		em.Created = time.UnixMilli(int64(created))

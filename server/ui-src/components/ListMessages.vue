@@ -1,12 +1,12 @@
 <script>
 import { mailbox } from "../stores/mailbox";
 import CommonMixins from "../mixins/CommonMixins";
-import CopyOTP from "./CopyOTP.vue";
+import MessageActions from "./MessageActions.vue";
 import dayjs from "dayjs";
 import { pagination } from "../stores/pagination";
 
 export default {
-	components: { CopyOTP },
+	components: { MessageActions },
 	mixins: [CommonMixins],
 
 	props: {
@@ -33,9 +33,13 @@ export default {
 		this.refreshUI();
 	},
 
+	beforeUnmount() {
+		clearTimeout(this.refreshTimer);
+	},
+
 	methods: {
 		refreshUI() {
-			window.setTimeout(() => {
+			this.refreshTimer = window.setTimeout(() => {
 				this.$forceUpdate();
 				this.refreshUI();
 			}, 30000);
@@ -161,7 +165,7 @@ export default {
 					</div>
 				</div>
 				<div class="col-lg-6 col-xxl-7 mt-2 mt-lg-0">
-					<CopyOTP v-if="message.OTP" :code="message.OTP" />
+					<MessageActions :message="message" />
 					<div class="subject text-truncate text-spaces-nowrap" data-testid="message-subject">
 						<b>{{ message.Subject !== "" ? message.Subject : "[ no subject ]" }}</b>
 					</div>
@@ -203,6 +207,8 @@ export default {
 	<template v-else>
 		<p class="text-center mt-5">
 			<span v-if="loadingMessages > 0" class="text-muted"> Loading messages... </span>
+			<template v-else-if="!$route.query.q && $route.query.channel === 'sms'">No SMS messages</template>
+			<template v-else-if="!$route.query.q && $route.query.channel === 'email'">No email messages</template>
 			<template v-else-if="getSearch()"
 				>No results for <code>{{ getSearch() }}</code></template
 			>
