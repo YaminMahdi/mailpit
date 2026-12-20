@@ -1,5 +1,5 @@
 <h1 align="center">
-  Mailpit - email testing for developers
+  Mailpit - email and SMS testing for developers
 </h1>
 
 <div align="center">
@@ -22,11 +22,11 @@
 
 **Mailpit** is a small, fast, low memory, zero-dependency, multi-platform email testing tool & API for developers.
 
-It acts as an SMTP server, provides a modern web interface to view & test captured emails, and includes an API for automated integration testing.
+Capture email over SMTP or HTTP and optionally [capture test SMS](docs/sms.md) in the same inbox. Switch between **All**, **Email** and **SMS**, or copy a verification code or link straight from the message list.
 
 Mailpit was originally **inspired** by MailHog which is [no longer maintained](https://github.com/mailhog/MailHog/issues/442#issuecomment-1493415258) and hasn't seen active development or security updates for a few years now.
 
-![Mailpit](https://raw.githubusercontent.com/axllent/mailpit/develop/server/ui-src/screenshot.png)
+![Mailpit inbox with All, Email and SMS tabs, unread counts, and buttons to copy a code or URL](docs/inbox.png)
 
 
 ## Features
@@ -35,6 +35,7 @@ Mailpit was originally **inspired** by MailHog which is [no longer maintained](h
 - Modern web UI with advanced [mail search](https://mailpit.axllent.org/docs/usage/search-filters/) to view emails (formatted HTML, highlighted HTML source, text, headers, raw source, and MIME attachments
 including image thumbnails), including optional [HTTPS](https://mailpit.axllent.org/docs/configuration/http/) & [authentication](https://mailpit.axllent.org/docs/configuration/http/)
 - [SMTP server](https://mailpit.axllent.org/docs/configuration/smtp/) with optional STARTTLS or SSL/TLS, authentication (including an "accept any" mode)
+- [Optional SMS capture](docs/sms.md) on the existing HTTP port, with channel filters, live unread counts and one-click copying of codes and URLs
 - A [REST API](https://mailpit.axllent.org/docs/api-v1/) for integration testing
 - Real-time web UI updates using web sockets for new mail & optional [browser notifications](https://mailpit.axllent.org/docs/usage/notifications/) when new mail is received
 - Optional [POP3 server](https://mailpit.axllent.org/docs/configuration/pop3/) to download captured message directly into your email client
@@ -53,31 +54,34 @@ easily handling tens of thousands of emails, with automatic email pruning by vol
 - Optional [webhook](https://mailpit.axllent.org/docs/integration/webhook/) for received messages
 
 
-## SMS capture and one-time codes
+## Test an SMS and an email
 
-Start Mailpit with `--enable-sms` or `MP_ENABLE_SMS=true` to accept [SMSpit](https://github.com/valentinesamuel/smsPit)-style submissions on the HTTP port.
-For example, with the default address, submit a test message like this.
+Build the version in this checkout with Go, Node.js and npm. The commands below bind both listeners to localhost.
 
 ```sh
-curl -X POST http://localhost:8025/api/messages \
-  -H 'Content-Type: application/json' \
-  -d '{"to":"+15550100","from":"MyApp","message":"Your OTP is 001234","project":"demo"}'
+npm ci
+npm run package
+go build -o mailpit .
+./mailpit --enable-sms --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025
 ```
 
-The endpoint uses Mailpit's send API authentication. It accepts up to 64 KiB of JSON and requires `to` and `message`.
-A successful request returns HTTP 201 with the message ID, status, timestamp and submitted fields.
-Only submission is supported. Use Mailpit's existing API to list, search and delete messages.
+In another terminal, send two test messages.
 
-Click the **SMS** tag to filter the inbox. SMS messages share the mailbox, retention limits and access permissions with email.
-Each is stored as plain text with the sender and recipient as display names at reserved `.invalid` addresses.
-The optional project name appears in the subject and optional metadata is attached as JSON.
-Capture skips SMTP forwarding and email webhooks. No carrier credentials are needed.
+```sh
+curl -fsS http://127.0.0.1:8025/api/messages \
+  -H 'Content-Type: application/json' \
+  -d '{"to":"+15550100","from":"Northstar","message":"Your OTP is 004821. https://example.test/login","project":"Sign in"}'
 
-Click the clipboard button beside a code to copy it without opening the message or marking it read.
-Mailpit looks for a single 4–8 digit code in the subject and first 32 KiB of visible body text, including HTML email.
-It recognizes common English and Arabic verification phrases and messages containing just the code.
-If the browser blocks clipboard access, a dialog lets you copy manually.
-For previously stored mail, stop Mailpit and run `mailpit reindex <database>` to populate codes.
+curl -fsS http://127.0.0.1:8025/api/v1/send \
+  -H 'Content-Type: application/json' \
+  -d '{"From":{"Email":"app@example.test"},"To":[{"Email":"alex@example.test"}],"Subject":"Sign in","Text":"Your code is 016953."}'
+```
+
+Open [the inbox](http://127.0.0.1:8025/). Click a code or **URL** to copy it while leaving the message unread.
+The browser remembers your last tab. **Mark all read** and **Delete all** apply to the active tab and search, including matches on other pages.
+
+SMS capture is off by default. Set `MP_ENABLE_SMS=true` or use `--enable-sms` to enable it.
+The [inbox and SMS guide](docs/sms.md) covers authentication, Docker, the submission format, channel searches, clipboard behavior and reindexing existing mail.
 
 
 ## Installation
