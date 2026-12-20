@@ -70,7 +70,8 @@ func Store(body *[]byte, username *string) (string, error) {
 	}
 
 	// generate the search text & snippet
-	searchText, snippet := searchTextAndSnippet(env)
+	searchText, snippet, otp := indexContent(env)
+	obj.OTP = otp
 
 	// generate unique ID
 	id := shortuuid.New()
@@ -201,6 +202,7 @@ func Store(body *[]byte, username *string) (string, error) {
 		Size:        size,
 		Tags:        setTags,
 		Snippet:     snippet,
+		OTP:         otp,
 	}
 	if c.From == nil {
 		c.From = &mail.Address{}
@@ -219,7 +221,10 @@ func Store(body *[]byte, username *string) (string, error) {
 	}
 
 	websockets.Broadcast("new", c)
-	webhook.Send(c)
+	// Do not add extracted codes to outgoing webhook payloads.
+	hook := *c
+	hook.OTP = ""
+	webhook.Send(&hook)
 
 	dbLastAction.touch()
 
@@ -278,6 +283,7 @@ func List(start int, beforeTS int64, limit int) ([]MessageSummary, error) {
 		em.Bcc = meta.Bcc
 		em.ReplyTo = meta.ReplyTo
 		em.Username = meta.Username
+		em.OTP = meta.OTP
 
 		em.Created = time.UnixMilli(int64(created))
 		em.ID = id

@@ -2,6 +2,7 @@
 import AboutMailpit from "../components/AppAbout.vue";
 import AjaxLoader from "../components/AjaxLoader.vue";
 import CommonMixins from "../mixins/CommonMixins";
+import CopyOTP from "../components/CopyOTP.vue";
 import Message from "../components/message/MessageItem.vue";
 import Release from "../components/message/MessageRelease.vue";
 import Screenshot from "../components/message/MessageScreenshot.vue";
@@ -12,6 +13,7 @@ import dayjs from "dayjs";
 export default {
 	components: {
 		AboutMailpit,
+		CopyOTP,
 		AjaxLoader,
 		Message,
 		Screenshot,
@@ -691,6 +693,7 @@ export default {
 								</div>
 							</div>
 							<div class="col-12 overflow-x-hidden mt-1">
+								<CopyOTP v-if="summary.OTP" :code="summary.OTP" />
 								<div class="text-truncates small">
 									<b>{{ summary.Subject !== "" ? summary.Subject : "[ no subject ]" }}</b>
 								</div>

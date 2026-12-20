@@ -2129,6 +2129,13 @@
             ],
             "type": "string"
           },
+          "OTP": {
+            "description": "One-time code detected in the subject or body, if unambiguous",
+            "examples": [
+              "012345"
+            ],
+            "type": "string"
+          },
           "Read": {
             "description": "Read status",
             "examples": [
