@@ -34,6 +34,8 @@ The build runs `npm ci` and the Go compile inside the Dockerfile, so it needs ne
 
 To build a pushed commit without a checkout, use the Git URL as the context: `docker build … "https://github.com/YaminMahdi/mailpit.git#$SHA"`.
 
+If the build stops at `apk upgrade` with `DNS: transient error` and exit code 99, the build container can't resolve names. This happens on a VPN. Add `--network host` to the `docker build` command.
+
 This builds for the host's architecture only, usually `linux/amd64`. For more architectures, see [Multiple architectures](#multiple-architectures).
 
 ## Check it
@@ -46,6 +48,8 @@ curl -s http://127.0.0.1:18025/api/messages -H 'Content-Type: application/json' 
 curl -s 'http://127.0.0.1:18025/api/v1/search?query=channel:sms' | grep -o '"OTP":"[0-9]*"'   # "OTP":"004821"
 docker rm -f mailpit-check
 ```
+
+If `curl` gets no answer from the published ports, for example on a VPN, run the same checks inside the container: `docker exec mailpit-check wget -qO- http://localhost:8025/api/v1/messages`.
 
 ## Publish
 
