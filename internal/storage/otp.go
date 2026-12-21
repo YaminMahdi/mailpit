@@ -8,8 +8,13 @@ import (
 const otpLabel = `(?:\b(?:otp(?: code)?|passcode|one[- ]time (?:password|pin|code|passcode)|(?:your|verification|security|login|sign[- ]in|authentication|confirmation|access) (?:code|pin))\b|رمز (?:التحقق|التأكيد|الدخول))`
 
 var (
-	otpBefore = regexp.MustCompile(`(?i)(?:` + otpLabel + `[\s:.,#–-]*(?:(?:is|هو)[\s:]+)?|\bcode(?: is|:)[\s:]+)$`)
-	otpAfter  = regexp.MustCompile(`(?i)^\s+(?:(?:is\s+)?(?:your\s+)?` + otpLabel + `|to (?:verify|sign in|log in)\b)`)
+	// A label, then "below" or a short purpose ("verification code to continue:"), then the code.
+	otpBefore = regexp.MustCompile(`(?i)(?:` + otpLabel + `(?:\s+(?:below|to\s+(?:continue|proceed|verify|confirm|sign\s+in|log\s+in)))?` +
+		`[\s:.,#–-]*(?:(?:is|هو)[\s:]+)?|\bcode(?: is|:)[\s:]+)$`)
+	// The code, then a label; after "is your", up to four plain words may come first
+	// ("123456 is your temporary Acme verification code"). Punctuation or digits end the match.
+	otpAfter = regexp.MustCompile(`(?i)^\s+(?:(?:is\s+)?(?:your\s+)?` + otpLabel +
+		`|is\s+your\s+(?:\pL+\s+){1,4}` + otpLabel + `|to (?:verify|sign in|log in)\b)`)
 	otpNumber = regexp.MustCompile(`\b[0-9]{4,8}\b`)
 	otpDigits = strings.NewReplacer("٠", "0", "١", "1", "٢", "2", "٣", "3", "٤", "4", "٥", "5", "٦", "6", "٧", "7", "٨", "8", "٩", "9",
 		"۰", "0", "۱", "1", "۲", "2", "۳", "3", "۴", "4", "۵", "5", "۶", "6", "۷", "7", "۸", "8", "۹", "9")
