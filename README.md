@@ -122,6 +122,8 @@ Static binaries can always be found on the [releases](https://github.com/axllent
 
 See [Docker instructions](https://mailpit.axllent.org/docs/install/docker/) for 386, amd64 & arm64 images.
 
+This fork with SMS capture is published as [`yaminmahdi/mailpit`](https://hub.docker.com/r/yaminmahdi/mailpit). [Build and publish the Docker image](docs/docker-image.md) explains how to build, tag and push it.
+
 
 ### Compile from source
 
