@@ -3,19 +3,19 @@
 </h1>
 
 <div align="center">
-    <a href="https://github.com/axllent/mailpit/actions/workflows/tests.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/tests.yml/badge.svg" alt="CI Tests status"></a>
-    <a href="https://github.com/axllent/mailpit/actions/workflows/build-release.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/build-release.yml/badge.svg" alt="CI build status"></a>
-    <a href="https://github.com/axllent/mailpit/actions/workflows/build-docker.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/build-docker.yml/badge.svg" alt="CI Docker build status"></a>
-    <a href="https://github.com/axllent/mailpit/actions/workflows/codeql-analysis.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/codeql-analysis.yml/badge.svg" alt="Code quality"></a>
+    <a href="https://github.com/yaminmahdi/mailpit/actions/workflows/tests.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/tests.yml/badge.svg" alt="CI Tests status"></a>
+    <a href="https://github.com/yaminmahdi/mailpit/actions/workflows/build-release.yml"><img src="https://github.com/yaminmahdi/mailpit/actions/workflows/build-release.yml/badge.svg" alt="CI build status"></a>
+    <a href="https://github.com/yaminmahdi/mailpit/actions/workflows/build-docker.yml"><img src="https://github.com/yaminmahdi/mailpit/actions/workflows/build-docker.yml/badge.svg" alt="CI Docker build status"></a>
+    <a href="https://github.com/yaminmahdi/mailpit/actions/workflows/codeql-analysis.yml"><img src="https://github.com/yaminmahdi/mailpit/actions/workflows/codeql-analysis.yml/badge.svg" alt="Code quality"></a>
     <br>
     <a href="https://hub.docker.com/r/yaminmahdi/mailpit/tags"><img src="https://img.shields.io/docker/v/yaminmahdi/mailpit.svg?sort=date&label=latest%20release" alt="Latest release"></a>
     <a href="https://hub.docker.com/r/yaminmahdi/mailpit"><img src="https://img.shields.io/docker/pulls/yaminmahdi/mailpit.svg" alt="Docker pulls"></a>
 </div>
 <br>
 <p align="center">
-  <a href="https://mailpit.axllent.org">Website</a>  •
-  <a href="https://mailpit.axllent.org/docs/">Documentation</a>  •
-  <a href="https://mailpit.axllent.org/docs/api-v1/">API</a>
+    <a href="https://mailpit.axllent.org">Website</a>  •
+    <a href="https://mailpit.axllent.org/docs/">Documentation</a>  •
+    <a href="https://mailpit.axllent.org/docs/api-v1/">API</a>
 </p>
 
 <hr>
@@ -103,19 +103,19 @@ Mailpit runs as a single binary and can be installed in different ways:
 Linux & Mac users can install it directly to `/usr/local/bin/mailpit` with:
 
 ```shell
-sudo sh < <(curl -sL https://raw.githubusercontent.com/axllent/mailpit/develop/install.sh)
+sudo sh < <(curl -sL https://raw.githubusercontent.com/yaminmahdi/mailpit/develop/install.sh)
 ```
 
 You can also change the install path to something else by setting the `INSTALL_PATH` environment, for example:
 
 ```shell
-sudo INSTALL_PATH=/usr/bin sh < <(curl -sL https://raw.githubusercontent.com/axllent/mailpit/develop/install.sh)
+sudo INSTALL_PATH=/usr/bin sh < <(curl -sL https://raw.githubusercontent.com/yaminmahdi/mailpit/develop/install.sh)
 ```
 
 
 ### Download static binary (Windows, Linux and Mac)
 
-Static binaries can always be found on the [releases](https://github.com/axllent/mailpit/releases/latest). The `mailpit` binary can be extracted and copied to your `$PATH`, or simply run as `./mailpit`.
+Static binaries can always be found on the [releases](https://hub.docker.com/r/yaminmahdi/mailpit?tag=latest). The `mailpit` binary can be extracted and copied to your `$PATH`, or simply run as `./mailpit`.
 
 
 ### Docker
