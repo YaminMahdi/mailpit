@@ -8,8 +8,8 @@
     <a href="https://github.com/axllent/mailpit/actions/workflows/build-docker.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/build-docker.yml/badge.svg" alt="CI Docker build status"></a>
     <a href="https://github.com/axllent/mailpit/actions/workflows/codeql-analysis.yml"><img src="https://github.com/axllent/mailpit/actions/workflows/codeql-analysis.yml/badge.svg" alt="Code quality"></a>
     <br>
-    <a href="https://github.com/axllent/mailpit/releases/latest"><img src="https://img.shields.io/github/v/release/axllent/mailpit.svg" alt="Latest release"></a>
-    <a href="https://hub.docker.com/r/axllent/mailpit"><img src="https://img.shields.io/docker/pulls/axllent/mailpit.svg" alt="Docker pulls"></a>
+    <a href="https://hub.docker.com/r/yaminmahdi/mailpit/tags"><img src="https://img.shields.io/docker/v/yaminmahdi/mailpit.svg?sort=date&label=latest%20release" alt="Latest release"></a>
+    <a href="https://hub.docker.com/r/yaminmahdi/mailpit"><img src="https://img.shields.io/docker/pulls/yaminmahdi/mailpit.svg" alt="Docker pulls"></a>
 </div>
 <br>
 <p align="center">
