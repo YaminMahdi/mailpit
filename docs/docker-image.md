@@ -6,8 +6,8 @@ This fork's image is published on Docker Hub as [`yaminmahdi/mailpit`](https://h
 
 Each image gets two tags:
 
-- `v<upstream version>-sms-<short commit>`, for example `v1.35.1-sms-75928f6`. This tag never moves. Deployments should pin it.
-- `latest`, which moves with every publish.
+- `latest`, which moves with every publish. Deployments follow this tag.
+- `v<upstream version>-sms-<short commit>`, for example `v1.35.1-sms-75928f6`. This tag never moves. Use it to roll back or to hold a version.
 
 The upstream version is the latest upstream tag in the history (`git describe --tags --abbrev=0`). The commit is the fork commit the image is built from.
 
@@ -76,11 +76,21 @@ docker buildx build --platform linux/amd64,linux/arm64 --provenance=false --push
 
 ## Deploy a new image
 
-On the server, change the image tag in the Compose file to the new `$TAG`, then pull and recreate the container:
+Run the service on `latest` and let Compose pull on every start:
+
+```yaml
+  mailpit:
+    image: yaminmahdi/mailpit:latest
+    pull_policy: always
+```
+
+Without `pull_policy: always`, Compose only pulls an image it doesn't have yet and keeps the first `latest` it downloaded. Publishing doesn't change a running container. After a publish, recreate it on the server:
 
 ```sh
-docker compose pull mailpit && docker compose up -d mailpit
+docker compose up -d mailpit
 ```
+
+To roll back, replace `latest` with the last good versioned tag and run the same command. Switch back to `latest` once a fixed image is published. The versioned tags on [Docker Hub](https://hub.docker.com/r/yaminmahdi/mailpit/tags) list every published image.
 
 The database volume is kept. Messages stored by an older image keep their old copy and code buttons. To recompute them, stop Mailpit, back up the database, run `mailpit reindex` against it, then start Mailpit again:
 
