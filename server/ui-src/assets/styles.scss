@@ -145,6 +145,23 @@ $nav-tab-check-width: 130px;
 			color: $body-color-dark;
 		}
 	}
+
+	// $primary (#2c3e50) is 1.4–1.9:1 on the dark backgrounds, which hid the one-time code
+	// buttons. A 60% tint is at least 7.2:1 on the dark, deep-dark and selected rows; hover
+	// fills it and keeps $primary text (5.1:1).
+	.btn-outline-primary {
+		$outline: tint-color($primary, 60%);
+		--bs-btn-color: #{$outline};
+		--bs-btn-border-color: #{$outline};
+		--bs-btn-hover-color: #{$primary};
+		--bs-btn-hover-bg: #{$outline};
+		--bs-btn-hover-border-color: #{$outline};
+		--bs-btn-active-color: #{$primary};
+		--bs-btn-active-bg: #{$outline};
+		--bs-btn-active-border-color: #{$outline};
+		--bs-btn-disabled-color: #{$outline};
+		--bs-btn-disabled-border-color: #{$outline};
+	}
 }
 
 // Regular dark theme (excluding deep-dark) uses pure white body text so all
